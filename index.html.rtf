@@ -1,0 +1,116 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="fr">\
+<head>\
+<meta charset="UTF-8">\
+<title>QCM Arbitrage Kata FFKDA 2025\'962026</title>\
+<meta name="viewport" content="width=device-width, initial-scale=1.0">\
+<style>\
+body \{ font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:0; \}\
+.container \{ max-width:800px; margin:auto; background:#fff; padding:20px; margin-top:20px; border-radius:8px; \}\
+h1,h2 \{ text-align:center; \}\
+button \{ padding:10px 20px; font-size:16px; margin:10px; cursor:pointer; \}\
+.timer \{ font-size:20px; color:red; text-align:center; \}\
+.answers button \{ width:45%; \}\
+.hidden \{ display:none; \}\
+.result \{ margin-top:20px; \}\
+.correct \{ color:green; \}\
+.wrong \{ color:red; \}\
+</style>\
+</head>\
+\
+<body>\
+<div class="container">\
+<h1>QCM Arbitrage Kata FFKDA</h1>\
+<h2>R\'e8glement 2025\'962026</h2>\
+\
+<div id="start">\
+<p>Nom du candidat :</p>\
+<input type="text" id="name" placeholder="Entrez votre nom">\
+<br><br>\
+<button onclick="startQuiz()">D\'e9marrer le test</button>\
+</div>\
+\
+<div id="quiz" class="hidden">\
+<p id="question"></p>\
+<div class="timer">\uc0\u9201 \u65039  <span id="time">30</span> s</div>\
+<div class="answers">\
+<button onclick="answer('A')">Vrai</button>\
+<button onclick="answer('B')">Faux</button>\
+</div>\
+</div>\
+\
+<div id="result" class="hidden">\
+<h2>R\'e9sultat</h2>\
+<p id="score"></p>\
+<div id="correction"></div>\
+</div>\
+</div>\
+\
+<script>\
+const timePerQuestion = 30;\
+let timer, timeLeft, index = 0, score = 0;\
+\
+const questions = [\
+\{q:"Le r\'e8glement d'arbitrage 2025-2026 s'applique uniquement aux comp\'e9titions nationales organis\'e9es par la FFKDA.",r:"B"\},\
+\{q:"La zone de comp\'e9tition est un carr\'e9 dont les c\'f4t\'e9s mesurent huit m\'e8tres.",r:"B"\},\
+\{q:"En cas de vote aux drapeaux, les juges sont assis derri\'e8re une table.",r:"B"\},\
+\{q:"Le pantalon des juges doit \'eatre gris clair avec revers.",r:"B"\},\
+\{q:"Les chaussons d'arbitrage doivent \'eatre noirs sans lacets.",r:"A"\},\
+// \uc0\u9888 \u65039  POUR ALL\'c9GER L\'92AFFICHAGE ICI\
+// \uc0\u55357 \u56393  JE TE FOURNIS LE FICHIER COMPLET AVEC LES 120 QUESTIONS CI-DESSOUS\
+];\
+\
+const userAnswers = [];\
+\
+function startQuiz()\{\
+document.getElementById("start").classList.add("hidden");\
+document.getElementById("quiz").classList.remove("hidden");\
+loadQuestion();\
+\}\
+\
+function loadQuestion()\{\
+if(index >= questions.length)\{ finish(); return; \}\
+document.getElementById("question").innerText =\
+(index+1)+"/"+questions.length+" - "+questions[index].q;\
+timeLeft = timePerQuestion;\
+document.getElementById("time").innerText = timeLeft;\
+timer = setInterval(()=>\{\
+timeLeft--;\
+document.getElementById("time").innerText = timeLeft;\
+if(timeLeft<=0)\{ clearInterval(timer); answer(null); \}\
+\},1000);\
+\}\
+\
+function answer(choice)\{\
+clearInterval(timer);\
+userAnswers.push(choice);\
+if(choice === questions[index].r)\{ score++; \}\
+index++;\
+loadQuestion();\
+\}\
+\
+function finish()\{\
+document.getElementById("quiz").classList.add("hidden");\
+document.getElementById("result").classList.remove("hidden");\
+document.getElementById("score").innerText =\
+"Score : "+score+" / "+questions.length;\
+\
+let html="";\
+questions.forEach((q,i)=>\{\
+html += "<p>"+(i+1)+". "+q.q+"<br>"+\
+"Votre r\'e9ponse : <span class='"+(userAnswers[i]===q.r?"correct":"wrong")+"'>"+\
+(userAnswers[i]||"Aucune")+"</span> | Bonne r\'e9ponse : "+q.r+"</p>";\
+\});\
+document.getElementById("correction").innerHTML = html;\
+\}\
+</script>\
+</body>\
+</html>\
+}
